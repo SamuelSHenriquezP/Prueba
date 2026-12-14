@@ -1,0 +1,26 @@
+﻿name: senas
+description: Demostración de reconocimiento de dos señas aisladas de LSC.
+publish_to: none
+version: 1.2.0+3
+environment:
+  sdk: ^3.13.5
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.12.0
+  mediapipe_vision: 0.6.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/mediapipe/
+    - assets/templates.json
+    - NOTICE-MEDIAPIPE.txt
+hooks:
+  user_defines:
+    mediapipe_vision:
+      models: [holistic_landmarker]
+      tasks: [holistic_landmarker]
